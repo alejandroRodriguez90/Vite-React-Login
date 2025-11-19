@@ -1,0 +1,233 @@
+/* src/components/Login/Login.module.css */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap");
+
+:root {
+  --red: #b82e1f;
+  --black: #121212;
+  --dark-grey: #222;
+  --light-grey: #aaa;
+  --white: #fff;
+}
+
+/* Contenedor de la página entera para centrar el login */
+.loginPageContainer {
+  font-family: "Manrope", sans-serif;
+  background: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+}
+
+h1 {
+  font-weight: 800;
+  font-size: 2.5rem;
+  margin: 0;
+  color: var(--white);
+}
+
+p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  margin: 18px 0 25px;
+  color: var(--white);
+}
+
+span {
+  font-size: 15px;
+  color: var(--light-grey);
+}
+
+a {
+  color: var(--light-grey);
+  font-size: 15px;
+  text-decoration: none;
+  margin: 15px 0;
+}
+
+button {
+  border-radius: 25px;
+  border: 1px solid var(--red);
+  background-color: var(--red);
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 14px 45px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: transform 80ms ease-in;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+button:focus {
+  outline: none;
+}
+
+button.ghost {
+  background-color: transparent;
+  border-color: var(--white);
+}
+
+form {
+  background-color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 50px;
+  height: 100%;
+  text-align: center;
+}
+
+/* === CORRECCIÓN APLICADA AQUÍ === */
+/* Se cambió el selector 'input' por una clase '.inputField' */
+.inputField {
+  background-color: var(--dark-grey);
+  border: none;
+  padding: 14px 20px;
+  margin: 10px 0;
+  width: 100%;
+  color: var(--white);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.loginContainer {
+  background-color: var(--black);
+  border-radius: 10px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+  position: relative;
+  overflow: hidden;
+  width: 920px;
+  max-width: 100%;
+  min-height: 600px;
+}
+
+.formContainer {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+
+.signInContainer {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+}
+
+.signUpContainer {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+
+.socialContainer {
+  margin: 20px 0;
+}
+
+.socialContainer a {
+  border: 1px solid #444;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 8px;
+  height: 45px;
+  width: 45px;
+  color: var(--light-grey);
+  transition: all 0.3s ease-in-out;
+}
+
+.socialContainer a:hover {
+  color: var(--white);
+}
+
+.overlayContainer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+
+.overlay {
+  background: linear-gradient(to right, #932418, var(--red));
+  color: var(--white);
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.overlayPanel {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 40px;
+  text-align: center;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.overlayRight {
+  right: 0;
+  transform: translateX(0);
+}
+.overlayLeft {
+  transform: translateX(-20%);
+}
+
+.loginContainer.rightPanelActive .signInContainer {
+  transform: translateX(100%);
+}
+.loginContainer.rightPanelActive .overlayContainer {
+  transform: translateX(-100%);
+}
+.loginContainer.rightPanelActive .signUpContainer {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  animation: show 0.6s;
+}
+.loginContainer.rightPanelActive .overlay {
+  transform: translateX(50%);
+}
+.loginContainer.rightPanelActive .overlayLeft {
+  transform: translateX(0);
+}
+.loginContainer.rightPanelActive .overlayRight {
+  transform: translateX(20%);
+}
+
+@keyframes show {
+  0%,
+  49.99% {
+    opacity: 0;
+    z-index: 1;
+  }
+  50%,
+  100% {
+    opacity: 1;
+    z-index: 5;
+  }
+}
